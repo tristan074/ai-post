@@ -1,0 +1,99 @@
+sources:
+  # === Discovery 类型 (refresh_interval: 1800s = 30min) ===
+  - name: "Techmeme"
+    url: "https://www.techmeme.com/feed.xml"
+    source_type: "discovery"
+    fetch_type: "web"
+    refresh_interval: 1800
+    priority: 10
+    enabled: true
+
+  - name: "TLDR AI"
+    url: "https://tldr.tech/ai/rss"
+    source_type: "discovery"
+    fetch_type: "web"
+    refresh_interval: 1800
+    priority: 9
+    enabled: true
+
+  - name: "The Rundown AI"
+    url: "https://www.therundown.ai/rss"
+    source_type: "discovery"
+    fetch_type: "rss"
+    refresh_interval: 1800
+    priority: 8
+    enabled: true
+
+  - name: "Ben's Bites"
+    url: "https://bensbites.beehiiv.com/feed"
+    source_type: "discovery"
+    fetch_type: "rss"
+    refresh_interval: 1800
+    priority: 7
+    enabled: true
+
+  - name: "Hacker News"
+    url: "https://hacker-news.firebaseio.com/v0"
+    source_type: "discovery"
+    fetch_type: "api"
+    refresh_interval: 1800
+    priority: 8
+    enabled: true
+
+  # === Content 类型 (refresh_interval: 3600s = 60min) ===
+  - name: "The Decoder"
+    url: "https://the-decoder.com/feed/"
+    source_type: "content"
+    fetch_type: "rss"
+    refresh_interval: 3600
+    priority: 7
+    enabled: true
+
+  - name: "TechCrunch AI"
+    url: "https://techcrunch.com/category/artificial-intelligence/feed/"
+    source_type: "content"
+    fetch_type: "rss"
+    refresh_interval: 3600
+    priority: 8
+    enabled: true
+
+  - name: "Ars Technica AI"
+    url: "https://feeds.arstechnica.com/arstechnica/technology-lab"
+    source_type: "content"
+    fetch_type: "rss"
+    refresh_interval: 3600
+    priority: 6
+    enabled: true
+
+  - name: "The Verge AI"
+    url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+    source_type: "content"
+    fetch_type: "rss"
+    refresh_interval: 3600
+    priority: 7
+    enabled: true
+
+  # === Trigger 类型 (refresh_interval: 1800s = 30min) ===
+  - name: "OpenAI Blog"
+    url: "https://openai.com/blog/rss.xml"
+    source_type: "trigger"
+    fetch_type: "rss"
+    refresh_interval: 1800
+    priority: 10
+    enabled: true
+
+  - name: "Anthropic News"
+    url: "https://www.anthropic.com/rss.xml"
+    source_type: "trigger"
+    fetch_type: "rss"
+    refresh_interval: 1800
+    priority: 10
+    enabled: true
+
+  - name: "DeepMind Blog"
+    url: "https://deepmind.google/blog/rss.xml"
+    source_type: "trigger"
+    fetch_type: "rss"
+    refresh_interval: 1800
+    priority: 9
+    enabled: true

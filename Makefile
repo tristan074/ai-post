@@ -1,4 +1,4 @@
-.PHONY: setup lint test db-migrate db-reset
+.PHONY: setup lint test db-migrate db-reset sync-sources
 
 setup:
 	uv sync
@@ -18,3 +18,6 @@ db-migrate:
 db-reset:
 	rm -f data/ai-post.db
 	uv run alembic upgrade head
+
+sync-sources:
+	uv run python -m src.sources
