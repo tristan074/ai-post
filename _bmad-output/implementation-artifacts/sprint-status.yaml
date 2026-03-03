@@ -1,0 +1,117 @@
+# generated: 2026-03-04
+# project: ai-post
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: _bmad-output/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created (via create-story)
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - SM typically creates next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+
+generated: 2026-03-04
+project: ai-post
+project_key: NOKEY
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+
+development_status:
+  # === Epic 1: 项目基础设施与消息源采集 ===
+  epic-1: backlog
+  1-1-project-init-and-base-config: backlog
+  1-2-data-models-and-db-migration: backlog
+  1-3-llm-abstraction-layer: backlog
+  1-4-source-yaml-config-management: backlog
+  1-5-rss-unified-fetcher: backlog
+  1-6-hn-api-fetcher: backlog
+  1-7-cross-source-dedup: backlog
+  epic-1-retrospective: optional
+
+  # === Epic 2: 智能选题与内容分流 ===
+  epic-2: backlog
+  2-1-topic-model-and-clustering: backlog
+  2-2-multi-source-consensus-scoring: backlog
+  2-3-chinese-summary-generation: backlog
+  2-4-hot-warm-classification: backlog
+  2-5-candidate-topic-browsing: backlog
+  epic-2-retrospective: optional
+
+  # === Epic 3: AI 内容加工管道 ===
+  epic-3: backlog
+  3-1-material-model-and-translation: backlog
+  3-2-original-image-extraction: backlog
+  3-3-seo-title-generation: backlog
+  3-4-ai-density-detection: backlog
+  3-5-ai-cost-query-summary: backlog
+  epic-3-retrospective: optional
+
+  # === Epic 4: 内容审核、点评与管理 ===
+  epic-4: backlog
+  4-1-select-publish-content: backlog
+  4-2-review-and-publish-decision: backlog
+  4-3-personal-comment: backlog
+  4-4-warm-content-library: backlog
+  epic-4-retrospective: optional
+
+  # === Epic 5: 公众号发布与多波报道 ===
+  epic-5: backlog
+  5-1-publication-model-and-wechat-draft: backlog
+  5-2-wechat-publish: backlog
+  5-3-scheduled-publish-window: backlog
+  5-4-publish-status-query: backlog
+  5-5-multi-wave-reporting: backlog
+  epic-5-retrospective: optional
+
+  # === Epic 6: 播客与视频内容工厂（Post-MVP） ===
+  epic-6: backlog
+  6-1-podcast-video-transcript: backlog
+  6-2-interview-topic-splitting: backlog
+  epic-6-retrospective: optional
+
+  # === Epic 7: 抖音视频管道（Phase 2） ===
+  epic-7: backlog
+  7-1-douyin-translation-summary: backlog
+  7-2-opinion-input-and-script: backlog
+  7-3-tts-voice-synthesis: backlog
+  7-4-ppt-video-generation: backlog
+  7-5-video-preview-and-douyin-publish: backlog
+  epic-7-retrospective: optional
+
+  # === Epic 8: 平台数据分析（Phase 2+） ===
+  epic-8: backlog
+  8-1-wechat-article-metrics: backlog
+  8-2-search-keyword-ranking: backlog
+  8-3-weekly-monthly-report: backlog
+  epic-8-retrospective: optional
+
+  # === Epic 9: 多平台分发与运营移交（Phase 3+） ===
+  epic-9: backlog
+  9-1-simplified-ui-for-ops: backlog
+  9-2-ops-review-and-publish: backlog
+  9-3-multi-platform-distribution: backlog
+  9-4-podcast-audio-distribution: backlog
+  epic-9-retrospective: optional
