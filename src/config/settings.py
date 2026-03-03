@@ -21,6 +21,15 @@ class Settings(BaseSettings):
     # LLM Fallback Chain Order
     llm_fallback_chain: list[str] = Field(default_factory=lambda: ["minimax", "openai", "claude"])
 
+    # LLM Model Pricing (USD per 1M tokens)
+    llm_pricing: dict[str, dict[str, float]] = Field(
+        default_factory=lambda: {
+            "MiniMax-M2.5": {"input": 0.30, "output": 1.10},
+            "gpt-4o-mini": {"input": 0.15, "output": 0.60},
+            "claude-haiku-4.5-20250514": {"input": 1.00, "output": 5.00},
+        }
+    )
+
     # WeChat Official Account
     wechat_app_id: str = ""
     wechat_app_secret: str = ""
