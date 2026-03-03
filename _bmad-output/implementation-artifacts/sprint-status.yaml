@@ -41,8 +41,8 @@ story_location: _bmad-output/implementation-artifacts
 
 development_status:
   # === Epic 1: 项目基础设施与消息源采集 ===
-  epic-1: backlog
-  1-1-project-init-and-base-config: backlog
+  epic-1: in-progress
+  1-1-project-init-and-base-config: done
   1-2-data-models-and-db-migration: backlog
   1-3-llm-abstraction-layer: backlog
   1-4-source-yaml-config-management: backlog

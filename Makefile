@@ -1,0 +1,20 @@
+.PHONY: setup lint test db-migrate db-reset
+
+setup:
+	uv sync
+	@if [ ! -f .env ]; then cp .env.example .env; echo "Created .env from .env.example"; fi
+	@if [ -f alembic.ini ]; then $(MAKE) db-migrate; else echo "Skip db-migrate (alembic.ini not found yet)"; fi
+
+lint:
+	uv run ruff check --fix src/ tests/
+	uv run ruff format src/ tests/
+
+test:
+	uv run pytest tests/ -v
+
+db-migrate:
+	uv run alembic upgrade head
+
+db-reset:
+	rm -f data/ai-post.db
+	uv run alembic upgrade head

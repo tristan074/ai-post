@@ -1,0 +1,37 @@
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    # Database
+    database_url: str = "sqlite:///data/ai-post.db"
+
+    # LLM Providers
+    minimax_api_key: str = ""
+    minimax_group_id: str = ""
+    openai_api_key: str = ""
+    anthropic_api_key: str = ""
+
+    # LLM Fallback Chain Order
+    llm_fallback_chain: list[str] = Field(default_factory=lambda: ["minimax", "openai", "claude"])
+
+    # WeChat Official Account
+    wechat_app_id: str = ""
+    wechat_app_secret: str = ""
+
+    # Cost Alert
+    monthly_cost_alert_threshold: float = 200.0
+
+    # Hot/Warm Classification Thresholds
+    hot_score_threshold: float = 0.7
+    warm_score_threshold: float = 0.3
+
+
+def get_settings() -> Settings:
+    return Settings()

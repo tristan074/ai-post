@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+
+# Virtual Environment
+.venv/
+
+# Environment
+.env
+
+# Data
+data/
+output/
+
+# Browser Automation
+browser_contexts/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+
+# Test / Cache
+.pytest_cache/
