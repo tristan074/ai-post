@@ -36,3 +36,6 @@ cluster:
 
 score:
 	uv run python -m src.pipeline.scoring
+
+summarize:
+	uv run python -m src.pipeline.summarizer

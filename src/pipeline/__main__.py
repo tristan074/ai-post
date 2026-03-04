@@ -4,10 +4,11 @@ import sys
 
 
 def _usage() -> None:
-    print("Usage: python -m src.pipeline {dedup|cluster|score}")
-    print("  dedup    — 跨源去重")
-    print("  cluster  — 话题聚类")
-    print("  score    — 多源共识评分")
+    print("Usage: python -m src.pipeline {dedup|cluster|score|summarize}")
+    print("  dedup      — 跨源去重")
+    print("  cluster    — 话题聚类")
+    print("  score      — 多源共识评分")
+    print("  summarize  — 中文摘要生成")
     sys.exit(1)
 
 
@@ -28,6 +29,10 @@ def main() -> None:
         from src.pipeline.scoring import main as score_main
 
         score_main()
+    elif cmd == "summarize":
+        from src.pipeline.summarizer import main as summarize_main
+
+        summarize_main()
     else:
         print(f"Unknown subcommand: {cmd}")
         _usage()

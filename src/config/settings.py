@@ -61,6 +61,10 @@ class Settings(BaseSettings):
     scoring_trigger_weight: float = 4.0
     scoring_diversity_weight: float = 1.0
 
+    # Summarize Settings
+    summarize_max_content_chars: int = 2000
+    summarize_target_length: int = 200
+
 
 def get_settings() -> Settings:
     return Settings()
