@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Test AI Feed</title>
+    <link>https://example.com</link>
+    <description>A test RSS feed for AI news</description>
+    <item>
+      <title>GPT-5 Released</title>
+      <link>https://example.com/gpt5-released</link>
+      <description>OpenAI announces GPT-5 with major improvements.</description>
+      <author>Alice</author>
+      <pubDate>Mon, 03 Mar 2026 10:00:00 +0000</pubDate>
+      <guid>https://example.com/gpt5-released</guid>
+    </item>
+    <item>
+      <title>Claude 4 Benchmark</title>
+      <link>https://example.com/claude4-benchmark</link>
+      <content:encoded><![CDATA[<p>Anthropic releases Claude 4 benchmark results showing significant gains.</p>]]></content:encoded>
+      <summary>Anthropic releases Claude 4 benchmark results.</summary>
+      <author>Bob</author>
+      <pubDate>Sun, 02 Mar 2026 08:30:00 +0000</pubDate>
+      <guid>https://example.com/claude4-benchmark</guid>
+    </item>
+    <item>
+      <title>AI Regulation Update</title>
+      <link>https://example.com/ai-regulation</link>
+      <summary>EU passes new AI regulation framework.</summary>
+      <pubDate>Sat, 01 Mar 2026 15:00:00 +0000</pubDate>
+      <guid>https://example.com/ai-regulation</guid>
+    </item>
+  </channel>
+</rss>

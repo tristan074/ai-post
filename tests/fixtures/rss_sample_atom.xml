@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Atom AI Feed</title>
+  <link href="https://atom.example.com"/>
+  <updated>2026-03-03T12:00:00Z</updated>
+  <entry>
+    <title>Atom Entry One</title>
+    <link href="https://atom.example.com/entry-one"/>
+    <id>urn:uuid:atom-entry-one</id>
+    <updated>2026-03-03T12:00:00Z</updated>
+    <summary>First atom entry summary.</summary>
+    <author><name>Charlie</name></author>
+  </entry>
+  <entry>
+    <title>Atom Entry Two</title>
+    <link href="https://atom.example.com/entry-two"/>
+    <id>urn:uuid:atom-entry-two</id>
+    <updated>2026-03-02T09:00:00Z</updated>
+    <content type="html"><![CDATA[<p>Second atom entry with HTML content.</p>]]></content>
+    <author><name>Diana</name></author>
+  </entry>
+</feed>

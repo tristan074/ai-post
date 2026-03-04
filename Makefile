@@ -21,3 +21,6 @@ db-reset:
 
 sync-sources:
 	uv run python -m src.sources
+
+fetch-rss:
+	uv run python -m src.sources.rss_fetcher
