@@ -1,0 +1,43 @@
+{
+  "url_duplicates": [
+    {
+      "title": "OpenAI releases GPT-5",
+      "url": "https://example.com/openai-gpt5",
+      "source_id_label": "source_a"
+    },
+    {
+      "title": "OpenAI releases GPT-5 (duplicate URL with tracking)",
+      "url": "https://example.com/openai-gpt5?utm_source=twitter&utm_medium=social",
+      "source_id_label": "source_b"
+    },
+    {
+      "title": "OpenAI releases GPT-5 (trailing slash)",
+      "url": "https://example.com/openai-gpt5/",
+      "source_id_label": "source_a"
+    }
+  ],
+  "title_similar": [
+    {
+      "title": "Google DeepMind announces Gemini 3 model",
+      "url": "https://blog.google/gemini3",
+      "source_id_label": "source_a"
+    },
+    {
+      "title": "Breaking: Google DeepMind Announces Gemini 3 Model!",
+      "url": "https://techcrunch.com/gemini3-announce",
+      "source_id_label": "source_b"
+    }
+  ],
+  "non_duplicates": [
+    {
+      "title": "Apple launches new M5 chip",
+      "url": "https://apple.com/m5-chip",
+      "source_id_label": "source_a"
+    },
+    {
+      "title": "Microsoft acquires gaming studio",
+      "url": "https://microsoft.com/gaming-acquisition",
+      "source_id_label": "source_b"
+    }
+  ]
+}

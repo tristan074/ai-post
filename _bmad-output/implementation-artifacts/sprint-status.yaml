@@ -48,7 +48,7 @@ development_status:
   1-4-source-yaml-config-management: done
   1-5-rss-unified-fetcher: done
   1-6-hn-api-fetcher: done
-  1-7-cross-source-dedup: backlog
+  1-7-cross-source-dedup: done
   epic-1-retrospective: optional
 
   # === Epic 2: 智能选题与内容分流 ===

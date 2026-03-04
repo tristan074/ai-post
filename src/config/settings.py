@@ -41,6 +41,10 @@ class Settings(BaseSettings):
     hot_score_threshold: float = 0.7
     warm_score_threshold: float = 0.3
 
+    # Dedup Settings
+    dedup_title_similarity_threshold: float = 85.0
+    dedup_time_window_hours: int = 72
+
 
 def get_settings() -> Settings:
     return Settings()

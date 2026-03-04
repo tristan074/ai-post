@@ -27,3 +27,6 @@ fetch-rss:
 
 fetch-hn:
 	uv run python -m src.sources.hn_fetcher
+
+dedup:
+	uv run python -m src.pipeline.dedup
