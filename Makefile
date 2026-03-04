@@ -24,3 +24,6 @@ sync-sources:
 
 fetch-rss:
 	uv run python -m src.sources.rss_fetcher
+
+fetch-hn:
+	uv run python -m src.sources.hn_fetcher

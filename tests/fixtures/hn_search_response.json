@@ -1,0 +1,63 @@
+{
+  "hits": [
+    {
+      "title": "OpenAI Releases GPT-5 with Reasoning Capabilities",
+      "url": "https://example.com/openai-gpt5",
+      "author": "techfan",
+      "points": 350,
+      "story_text": null,
+      "num_comments": 280,
+      "objectID": "40001",
+      "created_at": "2026-03-04T10:00:00.000Z",
+      "_tags": ["story", "author_techfan", "story_40001"]
+    },
+    {
+      "title": "Ask HN: What AI tools are you using daily?",
+      "url": null,
+      "author": "curious_dev",
+      "points": 120,
+      "story_text": "I'm curious what AI tools everyone is using in their daily workflow. Share your favorites!",
+      "num_comments": 95,
+      "objectID": "40002",
+      "created_at": "2026-03-03T15:30:00.000Z",
+      "_tags": ["story", "author_curious_dev", "story_40002"]
+    },
+    {
+      "title": "LLM Fine-Tuning Best Practices in 2026",
+      "url": "https://example.com/llm-finetuning",
+      "author": "ml_engineer",
+      "points": 200,
+      "story_text": null,
+      "num_comments": 150,
+      "objectID": "40003",
+      "created_at": "2026-03-02T08:15:00.000Z",
+      "_tags": ["story", "author_ml_engineer", "story_40003"]
+    },
+    {
+      "title": "Show HN: Open-source AI code reviewer",
+      "url": null,
+      "author": "builder42",
+      "points": 85,
+      "story_text": "Built an open-source AI-powered code reviewer. Check it out!",
+      "num_comments": 42,
+      "objectID": "40004",
+      "created_at": "2026-03-01T20:00:00.000Z",
+      "_tags": ["story", "author_builder42", "story_40004"]
+    },
+    {
+      "title": "Machine Learning Infrastructure at Scale",
+      "url": "https://example.com/ml-infra",
+      "author": "infra_lead",
+      "points": 180,
+      "story_text": null,
+      "num_comments": 65,
+      "objectID": "40005",
+      "created_at": "2026-02-28T12:00:00.000Z",
+      "_tags": ["story", "author_infra_lead", "story_40005"]
+    }
+  ],
+  "nbHits": 500,
+  "page": 0,
+  "nbPages": 10,
+  "hitsPerPage": 50
+}
