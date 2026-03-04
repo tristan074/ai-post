@@ -4,12 +4,13 @@ import sys
 
 
 def _usage() -> None:
-    print("Usage: python -m src.pipeline {dedup|cluster|score|summarize|classify}")
+    print("Usage: python -m src.pipeline {dedup|cluster|score|summarize|classify|browse}")
     print("  dedup      — 跨源去重")
     print("  cluster    — 话题聚类")
     print("  score      — 多源共识评分")
     print("  summarize  — 中文摘要生成")
     print("  classify   — 热/温自动分类")
+    print("  browse     — 候选话题列表浏览")
     sys.exit(1)
 
 
@@ -38,6 +39,10 @@ def main() -> None:
         from src.pipeline.classifier import main as classify_main
 
         classify_main()
+    elif cmd == "browse":
+        from src.pipeline.browser import main as browse_main
+
+        browse_main()
     else:
         print(f"Unknown subcommand: {cmd}")
         _usage()

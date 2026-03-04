@@ -42,3 +42,6 @@ summarize:
 
 classify:
 	uv run python -m src.pipeline.classifier
+
+browse:
+	uv run python -m src.pipeline.browser
