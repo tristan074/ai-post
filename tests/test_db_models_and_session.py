@@ -26,12 +26,25 @@ def test_raw_content_status_enum_values() -> None:
     ]
 
 
+def test_topic_status_enum_values() -> None:
+    from src.db.models import TopicStatus
+
+    assert [item.value for item in TopicStatus] == [
+        "scored",
+        "classified",
+        "selected",
+        "processing",
+        "completed",
+    ]
+
+
 def test_model_export_contract() -> None:
-    from src.db.models import ContentEvent, RawContent, Source
+    from src.db.models import ContentEvent, RawContent, Source, Topic
 
     assert Source.__tablename__ == "sources"
     assert RawContent.__tablename__ == "raw_contents"
     assert ContentEvent.__tablename__ == "content_events"
+    assert Topic.__tablename__ == "topics"
 
 
 def test_tables_and_columns_match_story_contract() -> None:
@@ -44,6 +57,8 @@ def test_tables_and_columns_match_story_contract() -> None:
     sources_columns = {col["name"] for col in inspector.get_columns("sources")}
     raw_contents_columns = {col["name"] for col in inspector.get_columns("raw_contents")}
     content_events_columns = {col["name"] for col in inspector.get_columns("content_events")}
+    topics_columns = {col["name"] for col in inspector.get_columns("topics")}
+    topic_raw_content_columns = {col["name"] for col in inspector.get_columns("topic_raw_content")}
 
     assert {
         "id",
@@ -83,6 +98,20 @@ def test_tables_and_columns_match_story_contract() -> None:
         "timestamp",
         "metadata",
     }.issubset(content_events_columns)
+
+    assert {
+        "id",
+        "consensus_score",
+        "source_count",
+        "heat_signals",
+        "classification",
+        "summary_zh",
+        "status",
+        "created_at",
+        "updated_at",
+    }.issubset(topics_columns)
+
+    assert {"topic_id", "raw_content_id"}.issubset(topic_raw_content_columns)
 
 
 def test_session_uses_settings_database_url() -> None:

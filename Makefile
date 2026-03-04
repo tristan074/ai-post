@@ -30,3 +30,6 @@ fetch-hn:
 
 dedup:
 	uv run python -m src.pipeline.dedup
+
+cluster:
+	uv run python -m src.pipeline.clustering

@@ -35,6 +35,12 @@ class TestSettingsDefaults:
         assert settings.hot_score_threshold == 0.7
         assert settings.warm_score_threshold == 0.3
 
+    def test_clustering_defaults(self) -> None:
+        settings = Settings(_env_file=None)
+        assert settings.cluster_batch_size == 20
+        assert settings.cluster_min_confidence == 0.7
+        assert settings.cluster_content_max_chars == 500
+
 
 class TestSettingsEnvOverride:
     """Verify environment variables override defaults."""
@@ -58,6 +64,12 @@ class TestSettingsEnvOverride:
         with patch.dict(os.environ, {"LLM_FALLBACK_CHAIN": '["openai","claude"]'}):
             settings = Settings(_env_file=None)
             assert settings.llm_fallback_chain == ["openai", "claude"]
+
+    def test_override_clustering_settings(self) -> None:
+        with patch.dict(os.environ, {"CLUSTER_BATCH_SIZE": "50", "CLUSTER_MIN_CONFIDENCE": "0.8"}):
+            settings = Settings(_env_file=None)
+            assert settings.cluster_batch_size == 50
+            assert settings.cluster_min_confidence == 0.8
 
 
 class TestSettingsExtraIgnore:

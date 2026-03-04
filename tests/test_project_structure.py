@@ -135,6 +135,9 @@ class TestEnvExample:
         "MONTHLY_COST_ALERT_THRESHOLD",
         "HOT_SCORE_THRESHOLD",
         "WARM_SCORE_THRESHOLD",
+        "CLUSTER_BATCH_SIZE",
+        "CLUSTER_MIN_CONFIDENCE",
+        "CLUSTER_CONTENT_MAX_CHARS",
     ]
 
     def test_env_example_has_all_keys(self) -> None:

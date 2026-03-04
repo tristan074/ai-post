@@ -45,6 +45,11 @@ class Settings(BaseSettings):
     dedup_title_similarity_threshold: float = 85.0
     dedup_time_window_hours: int = 72
 
+    # Clustering Settings
+    cluster_batch_size: int = 20
+    cluster_min_confidence: float = 0.7
+    cluster_content_max_chars: int = 500
+
 
 def get_settings() -> Settings:
     return Settings()

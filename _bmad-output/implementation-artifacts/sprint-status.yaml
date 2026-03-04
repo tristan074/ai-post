@@ -52,8 +52,8 @@ development_status:
   epic-1-retrospective: optional
 
   # === Epic 2: 智能选题与内容分流 ===
-  epic-2: backlog
-  2-1-topic-model-and-clustering: backlog
+  epic-2: in-progress
+  2-1-topic-model-and-clustering: done
   2-2-multi-source-consensus-scoring: backlog
   2-3-chinese-summary-generation: backlog
   2-4-hot-warm-classification: backlog
