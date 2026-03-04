@@ -39,3 +39,6 @@ score:
 
 summarize:
 	uv run python -m src.pipeline.summarizer
+
+classify:
+	uv run python -m src.pipeline.classifier

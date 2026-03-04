@@ -56,7 +56,7 @@ development_status:
   2-1-topic-model-and-clustering: done
   2-2-multi-source-consensus-scoring: done
   2-3-chinese-summary-generation: done
-  2-4-hot-warm-classification: backlog
+  2-4-hot-warm-classification: done
   2-5-candidate-topic-browsing: backlog
   epic-2-retrospective: optional
 
