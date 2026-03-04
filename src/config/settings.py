@@ -50,6 +50,17 @@ class Settings(BaseSettings):
     cluster_min_confidence: float = 0.7
     cluster_content_max_chars: int = 500
 
+    # Scoring Settings
+    scoring_source_weight_single: float = 1.0
+    scoring_source_weight_double: float = 2.5
+    scoring_source_weight_multi: float = 5.0
+    scoring_hn_weight: float = 2.0
+    scoring_hn_max_points: int = 500
+    scoring_newsletter_weight: float = 1.5
+    scoring_techmeme_weight: float = 3.0
+    scoring_trigger_weight: float = 4.0
+    scoring_diversity_weight: float = 1.0
+
 
 def get_settings() -> Settings:
     return Settings()

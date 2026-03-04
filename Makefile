@@ -33,3 +33,6 @@ dedup:
 
 cluster:
 	uv run python -m src.pipeline.clustering
+
+score:
+	uv run python -m src.pipeline.scoring

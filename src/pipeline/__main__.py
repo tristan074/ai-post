@@ -4,9 +4,10 @@ import sys
 
 
 def _usage() -> None:
-    print("Usage: python -m src.pipeline {dedup|cluster}")
+    print("Usage: python -m src.pipeline {dedup|cluster|score}")
     print("  dedup    — 跨源去重")
     print("  cluster  — 话题聚类")
+    print("  score    — 多源共识评分")
     sys.exit(1)
 
 
@@ -23,9 +24,14 @@ def main() -> None:
         from src.pipeline.clustering import main as cluster_main
 
         cluster_main()
+    elif cmd == "score":
+        from src.pipeline.scoring import main as score_main
+
+        score_main()
     else:
         print(f"Unknown subcommand: {cmd}")
         _usage()
 
 
-main()
+if __name__ == "__main__":
+    main()
