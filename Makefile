@@ -45,3 +45,6 @@ classify:
 
 browse:
 	uv run python -m src.pipeline.browser
+
+translate-wechat:
+	uv run python -m src.platforms.wechat.preprocessor
