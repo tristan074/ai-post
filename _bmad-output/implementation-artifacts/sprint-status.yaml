@@ -66,7 +66,7 @@ development_status:
   3-2-original-image-extraction: done
   3-3-seo-title-generation: done
   3-4-ai-density-detection: done
-  3-5-ai-cost-query-summary: backlog
+  3-5-ai-cost-query-summary: done
   epic-3-retrospective: optional
 
   # === Epic 4: 内容审核、点评与管理 ===

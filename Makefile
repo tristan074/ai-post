@@ -1,4 +1,4 @@
-.PHONY: setup lint test db-migrate db-reset sync-sources seo-titles density-check
+.PHONY: setup lint test db-migrate db-reset sync-sources seo-titles density-check cost-report
 
 setup:
 	uv sync
@@ -57,3 +57,6 @@ seo-titles:
 
 density-check:
 	uv run python -m src.platforms.wechat.density_checker
+
+cost-report:
+	uv run python -m src.llm.cost_reporter
