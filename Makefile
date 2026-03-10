@@ -48,3 +48,6 @@ browse:
 
 translate-wechat:
 	uv run python -m src.platforms.wechat.preprocessor
+
+extract-images:
+	uv run python -m src.platforms.wechat.image_extractor

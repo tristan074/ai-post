@@ -5,6 +5,7 @@ description = "海外优质 AI 领域内容自动化二创并发布到中文平�
 requires-python = ">=3.12, <3.13"
 dependencies = [
     "alembic>=1.18.4",
+    "beautifulsoup4>=4.14.3",
     "feedparser>=6.0.12",
     "httpx>=0.28.1",
     "loguru>=0.7.3",
