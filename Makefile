@@ -1,4 +1,4 @@
-.PHONY: setup lint test db-migrate db-reset sync-sources seo-titles
+.PHONY: setup lint test db-migrate db-reset sync-sources seo-titles density-check
 
 setup:
 	uv sync
@@ -54,3 +54,6 @@ extract-images:
 
 seo-titles:
 	uv run python -m src.platforms.wechat.seo_title_generator
+
+density-check:
+	uv run python -m src.platforms.wechat.density_checker
