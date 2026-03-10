@@ -1,4 +1,4 @@
-.PHONY: setup lint test db-migrate db-reset sync-sources
+.PHONY: setup lint test db-migrate db-reset sync-sources seo-titles
 
 setup:
 	uv sync
@@ -51,3 +51,6 @@ translate-wechat:
 
 extract-images:
 	uv run python -m src.platforms.wechat.image_extractor
+
+seo-titles:
+	uv run python -m src.platforms.wechat.seo_title_generator
