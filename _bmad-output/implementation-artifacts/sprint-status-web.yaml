@@ -44,7 +44,7 @@ development_status:
   # === Epic 1: 应用骨架与 Dashboard ===
   epic-1: in-progress
   1-1-fastapi-app-entry-and-infrastructure: done
-  1-2-vue-frontend-project-and-app-layout: backlog
+  1-2-vue-frontend-project-and-app-layout: done
   1-3-dashboard-homepage: backlog
   epic-1-retrospective: optional
 

@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from src.api.routers.dashboard import router as dashboard_router
+
 app = FastAPI(title="ai-post API", version="0.1.0")
 
 app.add_middleware(
@@ -18,5 +20,4 @@ def health_check() -> dict[str, str]:
     return {"status": "ok"}
 
 
-# TODO: Include routers here as they are created
-# app.include_router(...)
+app.include_router(dashboard_router)
