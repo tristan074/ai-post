@@ -110,7 +110,7 @@ This document provides the complete epic and story breakdown for ai-post Web Fro
 | FR6 | Epic 3 | 查看候选话题列表 |
 | FR7 | Epic 3 | 筛选和排序 |
 | FR8 | Epic 3 | 话题详情 |
-| FR9 | Epic 3 | 选取话题 |
+| FR9 | Epic 4 | 选取话题（从候选列表触发素材生成） |
 | FR10 | Epic 4 | 触发翻译改写 |
 | FR11 | Epic 4 | SEO 标题生成 |
 | FR12 | Epic 4 | 配图提取 |
@@ -141,13 +141,13 @@ This document provides the complete epic and story breakdown for ai-post Web Fro
 运营人员可以在 Web 界面触发管道各步骤、查看执行结果统计和日志、重试失败步骤。包含 Pipeline service 提取、API 端点、BackgroundTasks 后台执行、管道控制台页面（步骤流视图、执行按钮、结果统计、日志展开、重试按钮）。
 **FRs covered:** FR1, FR2, FR3, FR4, FR5
 
-### Epic 3: 候选话题浏览与选题
-运营人员可以浏览候选话题列表，按评分/分类筛选排序，展开查看详情，选取话题进入素材生成。包含 Topic service 提取、API 端点、候选话题列表页（表格、筛选栏、行展开、批量操作入口）。
-**FRs covered:** FR6, FR7, FR8, FR9
+### Epic 3: 候选话题浏览
+运营人员可以浏览候选话题列表，按评分/分类筛选排序，展开查看详情。包含 Topic service 提取、API 端点、候选话题列表页（表格、筛选栏、行展开）。
+**FRs covered:** FR6, FR7, FR8
 
-### Epic 4: 素材生成、预览与编辑
-运营人员可以触发素材生成（翻译/标题/配图/浓度检测），预览结果，手动编辑并保存。包含 Material service 提取、API 端点、素材详情页（内容编辑区、元信息侧边栏、各步骤触发按钮）。
-**FRs covered:** FR10, FR11, FR12, FR13, FR14, FR15
+### Epic 4: 选题、素材生成、预览与编辑
+运营人员可以从候选列表选取话题触发素材生成（翻译/标题/配图/浓度检测），预览结果，手动编辑并保存。包含话题选取入口、Material service 提取、API 端点、素材详情页（内容编辑区、元信息侧边栏、各步骤触发按钮）。
+**FRs covered:** FR9, FR10, FR11, FR12, FR13, FR14, FR15
 
 ### Epic 5: 历史数据回溯与调试
 运营人员可以按时间/状态筛选历史记录，查看话题完整处理链路，追溯原始内容来源和归属。包含 Topic trace service、API 端点、历史记录页、话题全链路时间线。
@@ -284,9 +284,9 @@ So that 无需终端即可完成每日内容获取和处理全流程。
 
 ---
 
-## Epic 3: 候选话题浏览与选题
+## Epic 3: 候选话题浏览
 
-运营人员可以浏览候选话题列表，按评分/分类筛选排序，展开查看详情，选取话题进入素材生成。
+运营人员可以浏览候选话题列表，按评分/分类筛选排序，展开查看详情。
 
 ### Story 3.1: Topic Service 与话题列表 API
 
@@ -329,28 +329,11 @@ So that 快速判断今天的候选质量并做出选题决策。
 **And** `web/src/stores/topics.ts` 管理话题数据、筛选条件、分页状态
 **And** `web/src/api/topics.ts` 封装话题 API 调用函数
 
-### Story 3.3: 话题选取与素材生成入口
-
-As a 运营人员，
-I want 在候选列表中勾选话题并触发素材生成，
-So that 选定的话题自动进入翻译加工流程。
-
-**Acceptance Criteria:**
-
-**Given** 候选话题列表已展示（Story 3.2 完成）
-**When** 运营人员勾选一个或多个话题，点击"生成素材"按钮
-**Then** 调用素材生成 API（`POST /api/v1/materials/generate`，body 包含 topic_ids 数组）
-**And** 按钮仅在勾选了至少一个话题时可点击（否则禁用）
-**And** 触发后显示确认提示（已触发 N 个话题的素材生成）
-**And** 话题状态在列表中更新为"生成中"
-**And** 单条话题操作列也有"生成素材"按钮，点击直接触发该话题的素材生成
-**And** 批量操作栏在勾选话题后出现在表格上方
-
 ---
 
-## Epic 4: 素材生成、预览与编辑
+## Epic 4: 选题、素材生成、预览与编辑
 
-运营人员可以触发素材生成（翻译/标题/配图/浓度检测），预览结果，手动编辑并保存。
+运营人员可以从候选列表选取话题触发素材生成（翻译/标题/配图/浓度检测），预览结果，手动编辑并保存。
 
 ### Story 4.1: Material Service 与素材 API
 
@@ -369,7 +352,24 @@ So that 前端可以触发各步骤生成、获取素材详情、编辑保存素
 **And** MaterialDetail 包含：id, topic_id, content_translated, seo_titles(JSON 数组), images(JSON 数组), ai_density_score, status, created_at, updated_at，以及关联的 topic 基本信息
 **And** PATCH 支持部分字段更新：content_translated、seo_titles（选择最终标题）
 
-### Story 4.2: 素材详情页——预览与生成
+### Story 4.2: 话题选取与素材生成入口
+
+As a 运营人员，
+I want 在候选列表中勾选话题并触发素材生成，
+So that 选定的话题自动进入翻译加工流程。
+
+**Acceptance Criteria:**
+
+**Given** 候选话题列表已展示（Epic 3 完成），Material API 已就绪（Story 4.1 完成）
+**When** 运营人员勾选一个或多个话题，点击"生成素材"按钮
+**Then** 调用素材生成 API（`POST /api/v1/materials/generate`，body 包含 topic_ids 数组）
+**And** 按钮仅在勾选了至少一个话题时可点击（否则禁用）
+**And** 触发后显示确认提示（已触发 N 个话题的素材生成）
+**And** 话题状态在列表中更新为"生成中"
+**And** 单条话题操作列也有"生成素材"按钮，点击直接触发该话题的素材生成
+**And** 批量操作栏在勾选话题后出现在表格上方
+
+### Story 4.3: 素材详情页——预览与生成
 
 As a 运营人员，
 I want 在素材详情页查看生成结果，逐步触发翻译/标题/配图/浓度检测，预览完整素材，
@@ -377,7 +377,7 @@ So that 掌握每步生成结果并决定是否需要调整。
 
 **Acceptance Criteria:**
 
-**Given** Material API 已就绪（Story 4.1 完成），数据库中有素材数据
+**Given** Material API 已就绪（Story 4.1 完成），话题选取入口已就绪（Story 4.2 完成），数据库中有素材数据
 **When** 运营人员从候选列表点击"查看详情"或素材生成完成后进入素材详情页
 **Then** 页面采用左右布局：左侧内容区、右侧元信息侧边栏
 **And** 左侧内容区展示：翻译文本（大文本块）、候选标题列表（可选择）、配图预览（缩略图）
@@ -390,7 +390,7 @@ So that 掌握每步生成结果并决定是否需要调整。
 **And** `web/src/api/materials.ts` 封装素材 API 调用函数
 **And** 路由：`/materials/:id`
 
-### Story 4.3: 素材内联编辑与保存
+### Story 4.4: 素材内联编辑与保存
 
 As a 运营人员，
 I want 在素材详情页直接编辑翻译文本和标题并保存，
@@ -398,7 +398,7 @@ So that 对生成结果不满意时可以手动调整。
 
 **Acceptance Criteria:**
 
-**Given** 素材详情页已展示（Story 4.2 完成），素材有翻译文本和候选标题
+**Given** 素材详情页已展示（Story 4.3 完成），素材有翻译文本和候选标题
 **When** 运营人员点击翻译文本区域
 **Then** 文本区域变为可编辑状态（Ant Design Textarea），可直接修改翻译内容
 **And** 候选标题列表中每个标题旁有"编辑"按钮，点击后标题变为可编辑输入框
