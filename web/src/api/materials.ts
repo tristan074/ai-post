@@ -3,6 +3,7 @@ import type {
   MaterialTaskResponse,
   GenerateMaterialRequest,
   MaterialDetail,
+  MaterialUpdate,
 } from '@/types/material'
 
 export async function generateMaterials(topicIds: number[]): Promise<MaterialTaskResponse> {
@@ -33,6 +34,17 @@ export async function triggerExtractImages(materialId: number): Promise<Material
 export async function triggerDensityCheck(materialId: number): Promise<MaterialTaskResponse> {
   const response = await apiClient.post<MaterialTaskResponse>(
     `/materials/${materialId}/density-check`,
+  )
+  return response.data
+}
+
+export async function updateMaterial(
+  materialId: number,
+  updates: MaterialUpdate,
+): Promise<MaterialDetail> {
+  const response = await apiClient.patch<MaterialDetail>(
+    `/materials/${materialId}`,
+    updates,
   )
   return response.data
 }

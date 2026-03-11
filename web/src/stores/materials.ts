@@ -8,7 +8,9 @@ import {
   triggerSeoTitles,
   triggerExtractImages,
   triggerDensityCheck,
+  updateMaterial,
 } from '@/api/materials'
+import { message } from 'ant-design-vue'
 import { fetchTopicDetail } from '@/api/topics'
 
 const POLL_INTERVAL = 3000 // 3 seconds
@@ -21,6 +23,21 @@ export const useMaterialsStore = defineStore('materials', () => {
 
   // Per-step task tracking: step_name -> { task_id, status }
   const stepTasks = ref<Record<string, { task_id: string; status: string }>>({})
+
+  // Editing state
+  const isEditing = ref(false)
+  const editingContent = ref<string | null>(null)
+  const editingTitles = ref<string[] | null>(null)
+  const saving = ref(false)
+
+  // Track unsaved changes
+  const hasUnsavedChanges = computed(() => {
+    if (!isEditing.value || !materialDetail.value) return false
+    const contentChanged = editingContent.value !== materialDetail.value.content_translated
+    const titlesChanged =
+      JSON.stringify(editingTitles.value) !== JSON.stringify(materialDetail.value.seo_titles)
+    return contentChanged || titlesChanged
+  })
 
   let pollTimer: ReturnType<typeof setInterval> | null = null
 
@@ -164,12 +181,70 @@ export const useMaterialsStore = defineStore('materials', () => {
     }
   }
 
+  function startEditing() {
+    if (!materialDetail.value) return
+    isEditing.value = true
+    // Copy current values as editing draft
+    editingContent.value = materialDetail.value.content_translated
+    editingTitles.value = materialDetail.value.seo_titles
+      ? [...materialDetail.value.seo_titles]
+      : null
+  }
+
+  function cancelEditing() {
+    isEditing.value = false
+    editingContent.value = null
+    editingTitles.value = null
+  }
+
+  function updateEditingTitle(index: number, value: string) {
+    if (!editingTitles.value) return
+    editingTitles.value[index] = value
+  }
+
+  async function saveChanges() {
+    if (!materialDetail.value || !hasUnsavedChanges.value) return
+
+    saving.value = true
+    try {
+      const updates: Record<string, unknown> = {}
+
+      // Only include changed fields
+      if (editingContent.value !== materialDetail.value.content_translated) {
+        updates.content_translated = editingContent.value
+      }
+      if (
+        JSON.stringify(editingTitles.value) !==
+        JSON.stringify(materialDetail.value.seo_titles)
+      ) {
+        updates.seo_titles = editingTitles.value
+      }
+
+      const updated = await updateMaterial(materialDetail.value.id, updates)
+      materialDetail.value = updated
+      isEditing.value = false
+      editingContent.value = null
+      editingTitles.value = null
+      message.success('保存成功')
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : '保存失败'
+      message.error(msg)
+      // Keep editing state so user can retry
+    } finally {
+      saving.value = false
+    }
+  }
+
   function resetState() {
     materialDetail.value = null
     topicDetail.value = null
     loading.value = false
     error.value = null
     stepTasks.value = {}
+    isEditing.value = false
+    editingContent.value = null
+    editingTitles.value = null
+    saving.value = false
     stopPolling()
   }
 
@@ -180,6 +255,11 @@ export const useMaterialsStore = defineStore('materials', () => {
     error,
     stepTasks,
     hasRunningStep,
+    isEditing,
+    editingContent,
+    editingTitles,
+    saving,
+    hasUnsavedChanges,
     loadMaterialDetail,
     refreshMaterialDetail,
     triggerTranslate,
@@ -188,6 +268,10 @@ export const useMaterialsStore = defineStore('materials', () => {
     triggerDensityCheckAction,
     startPolling,
     stopPolling,
+    startEditing,
+    cancelEditing,
+    updateEditingTitle,
+    saveChanges,
     resetState,
   }
 })

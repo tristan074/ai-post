@@ -22,8 +22,28 @@
           <!-- Left: Content area (~65%) -->
           <a-col :span="16">
             <!-- Translated content card -->
-            <a-card title="翻译内容" size="small" style="margin-bottom: 16px">
-              <div v-if="materialsStore.materialDetail.content_translated">
+            <a-card size="small" style="margin-bottom: 16px">
+              <template #title>
+                <div style="display: flex; justify-content: space-between; align-items: center">
+                  <span>翻译内容</span>
+                  <a-button
+                    v-if="!materialsStore.isEditing && materialsStore.materialDetail.content_translated"
+                    type="link"
+                    size="small"
+                    @click="materialsStore.startEditing()"
+                  >
+                    编辑
+                  </a-button>
+                </div>
+              </template>
+              <div v-if="materialsStore.isEditing">
+                <a-textarea
+                  v-model:value="materialsStore.editingContent"
+                  :auto-size="{ minRows: 6, maxRows: 20 }"
+                  style="line-height: 1.8"
+                />
+              </div>
+              <div v-else-if="materialsStore.materialDetail.content_translated">
                 <div style="white-space: pre-wrap; line-height: 1.8">
                   {{ materialsStore.materialDetail.content_translated }}
                 </div>
@@ -33,12 +53,21 @@
 
             <!-- SEO titles card -->
             <a-card title="候选标题" size="small" style="margin-bottom: 16px">
-              <template
-                v-if="
-                  materialsStore.materialDetail.seo_titles &&
-                  materialsStore.materialDetail.seo_titles.length > 0
-                "
-              >
+              <template v-if="materialsStore.isEditing && materialsStore.editingTitles && materialsStore.editingTitles.length > 0">
+                <div
+                  v-for="(title, index) in materialsStore.editingTitles"
+                  :key="index"
+                  style="margin-bottom: 8px; display: flex; align-items: center; gap: 8px"
+                >
+                  <span style="flex-shrink: 0; color: #6b7280">{{ index + 1 }}.</span>
+                  <a-input
+                    :value="title"
+                    @update:value="(val: string) => materialsStore.updateEditingTitle(index, val)"
+                    style="flex: 1"
+                  />
+                </div>
+              </template>
+              <template v-else-if="materialsStore.materialDetail.seo_titles && materialsStore.materialDetail.seo_titles.length > 0">
                 <ol style="margin: 0; padding-left: 20px">
                   <li
                     v-for="(title, index) in materialsStore.materialDetail.seo_titles"
@@ -79,6 +108,26 @@
                 </a-image-preview-group>
               </template>
               <a-empty v-else description="暂无配图" />
+            </a-card>
+
+            <!-- Save/Cancel bar (only visible when editing) -->
+            <a-card
+              v-if="materialsStore.hasUnsavedChanges"
+              size="small"
+              style="margin-bottom: 16px; border-color: #0d9488"
+            >
+              <div style="display: flex; justify-content: flex-end; gap: 8px">
+                <a-button @click="materialsStore.cancelEditing()">
+                  取消
+                </a-button>
+                <a-button
+                  type="primary"
+                  :loading="materialsStore.saving"
+                  @click="materialsStore.saveChanges()"
+                >
+                  保存修改
+                </a-button>
+              </div>
             </a-card>
 
             <!-- Action buttons row -->
@@ -279,12 +328,34 @@
 
 <script setup lang="ts">
 import { onMounted, onUnmounted } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, onBeforeRouteLeave } from 'vue-router'
 import { useMaterialsStore } from '@/stores/materials'
 
 const props = defineProps<{ id: string }>()
 const router = useRouter()
 const materialsStore = useMaterialsStore()
+
+// Warn before leaving with unsaved changes (browser navigation)
+function handleBeforeUnload(e: BeforeUnloadEvent) {
+  if (materialsStore.hasUnsavedChanges) {
+    e.preventDefault()
+    e.returnValue = ''
+  }
+}
+
+// Warn before route change with unsaved changes (Vue Router navigation)
+onBeforeRouteLeave((_to, _from, next) => {
+  if (materialsStore.hasUnsavedChanges) {
+    const answer = window.confirm('有未保存的修改，确定离开吗？')
+    if (answer) {
+      next()
+    } else {
+      next(false)
+    }
+  } else {
+    next()
+  }
+})
 
 // Step status helpers
 function isStepRunning(step: string): boolean {
@@ -384,9 +455,11 @@ onMounted(() => {
   if (!isNaN(materialId)) {
     materialsStore.loadMaterialDetail(materialId)
   }
+  window.addEventListener('beforeunload', handleBeforeUnload)
 })
 
 onUnmounted(() => {
+  window.removeEventListener('beforeunload', handleBeforeUnload)
   materialsStore.stopPolling()
   materialsStore.resetState()
 })

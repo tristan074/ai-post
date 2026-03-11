@@ -22,6 +22,12 @@ export interface MaterialImage {
   filename: string
 }
 
+export interface MaterialUpdate {
+  content_translated?: string | null
+  seo_titles?: string[] | null
+  personal_comment?: string | null
+}
+
 export interface MaterialDetail {
   id: number
   topic_id: number
