@@ -1,4 +1,4 @@
-.PHONY: setup lint test db-migrate db-reset sync-sources seo-titles density-check cost-report
+.PHONY: setup lint test db-migrate db-reset sync-sources seo-titles density-check cost-report dev-api
 
 setup:
 	uv sync
@@ -61,3 +61,6 @@ density-check:
 
 cost-report:
 	uv run python -m src.llm.cost_reporter
+
+dev-api:
+	uv run uvicorn src.api.main:app --reload --port 8000

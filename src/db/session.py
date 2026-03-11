@@ -1,14 +1,24 @@
 from collections.abc import Generator
 from functools import lru_cache
 
-from sqlalchemy import Engine, create_engine
+from sqlalchemy import Engine, create_engine, event
 from sqlalchemy.orm import Session, sessionmaker
 
 from src.config.settings import Settings, get_settings
 
 
 def create_engine_from_settings(settings: Settings) -> Engine:
-    return create_engine(settings.database_url, future=True)
+    engine = create_engine(settings.database_url, future=True)
+    # Enable WAL mode for SQLite to support concurrent reads/writes
+    if settings.database_url.startswith("sqlite"):
+
+        @event.listens_for(engine, "connect")
+        def set_sqlite_wal(dbapi_conn, connection_record):
+            cursor = dbapi_conn.cursor()
+            cursor.execute("PRAGMA journal_mode=WAL")
+            cursor.close()
+
+    return engine
 
 
 @lru_cache(maxsize=1)

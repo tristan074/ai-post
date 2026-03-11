@@ -25,5 +25,9 @@ browser_contexts/
 # OS
 .DS_Store
 
+# Web Frontend
+web/node_modules/
+web/dist/
+
 # Test / Cache
 .pytest_cache/
