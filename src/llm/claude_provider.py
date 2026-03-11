@@ -8,7 +8,7 @@ from loguru import logger
 from src.llm.provider import LLMResponse, Message, TokenUsage
 
 API_URL = "https://api.anthropic.com/v1/messages"
-DEFAULT_MODEL = "claude-haiku-4.5-20250514"
+DEFAULT_MODEL = "claude-opus-4.6"
 
 
 class ClaudeProvider:

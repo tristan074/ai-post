@@ -26,7 +26,7 @@ class Settings(BaseSettings):
         default_factory=lambda: {
             "MiniMax-M2.5": {"input": 0.30, "output": 1.10},
             "gpt-4o-mini": {"input": 0.15, "output": 0.60},
-            "claude-haiku-4.5-20250514": {"input": 1.00, "output": 5.00},
+            "claude-opus-4.6": {"input": 5.00, "output": 25.00},
         }
     )
 
