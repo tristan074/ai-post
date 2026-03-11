@@ -55,13 +55,13 @@ development_status:
   epic-2-retrospective: optional
 
   # === Epic 3: 候选话题浏览 ===
-  epic-3: in-progress
+  epic-3: done
   3-1-topic-service-and-api: done
-  3-2-candidate-topics-list-page: backlog
+  3-2-candidate-topics-list-page: done
   epic-3-retrospective: optional
 
   # === Epic 4: 选题、素材生成、预览与编辑 ===
-  epic-4: backlog
+  epic-4: in-progress
   4-1-material-service-and-api: backlog
   4-2-topic-selection-and-material-generation: backlog
   4-3-material-detail-preview-and-generation: backlog
