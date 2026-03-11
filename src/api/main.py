@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from src.api.routers.dashboard import router as dashboard_router
+from src.api.routers.pipeline import router as pipeline_router
 
 app = FastAPI(title="ai-post API", version="0.1.0")
 
@@ -21,3 +22,4 @@ def health_check() -> dict[str, str]:
 
 
 app.include_router(dashboard_router)
+app.include_router(pipeline_router)
