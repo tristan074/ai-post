@@ -63,7 +63,7 @@ development_status:
   # === Epic 4: 选题、素材生成、预览与编辑 ===
   epic-4: in-progress
   4-1-material-service-and-api: done
-  4-2-topic-selection-and-material-generation: backlog
+  4-2-topic-selection-and-material-generation: done
   4-3-material-detail-preview-and-generation: backlog
   4-4-material-inline-edit-and-save: backlog
   epic-4-retrospective: optional

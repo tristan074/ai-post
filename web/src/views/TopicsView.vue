@@ -156,15 +156,25 @@
 
         <!-- Action column -->
         <template v-else-if="column.key === 'action'">
-          <a-button
-            type="link"
-            size="small"
-            :disabled="!canGenerate(record.status)"
-            :loading="rowGenerating[record.id] || false"
-            @click="handleSingleGenerate(record.id)"
-          >
-            生成素材
-          </a-button>
+          <a-space :size="4" direction="vertical">
+            <a-button
+              type="link"
+              size="small"
+              :disabled="!canGenerate(record.status)"
+              :loading="rowGenerating[record.id] || false"
+              @click="handleSingleGenerate(record.id)"
+            >
+              生成素材
+            </a-button>
+            <a-button
+              v-if="record.status === 'processing' || record.status === 'completed'"
+              type="link"
+              size="small"
+              @click="navigateToMaterial(record.id)"
+            >
+              查看详情
+            </a-button>
+          </a-space>
         </template>
       </template>
 
@@ -182,10 +192,12 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { message } from 'ant-design-vue'
+import { useRouter } from 'vue-router'
 import { useTopicsStore } from '@/stores/topics'
 import TopicExpandRow from '@/components/TopicExpandRow.vue'
 import type { Dayjs } from 'dayjs'
 
+const router = useRouter()
 const topicsStore = useTopicsStore()
 
 // Expanded row keys tracking
@@ -326,6 +338,11 @@ async function handleSingleGenerate(topicId: number) {
   } finally {
     rowGenerating.value[topicId] = false
   }
+}
+
+// Navigate to material detail (topic_id not mapped to material_id yet, go to list)
+function navigateToMaterial(_topicId: number) {
+  router.push({ name: 'materials' })
 }
 
 onMounted(() => {
