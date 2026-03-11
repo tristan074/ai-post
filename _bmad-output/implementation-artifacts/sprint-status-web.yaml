@@ -1,0 +1,89 @@
+# generated: 2026-03-12
+# project: ai-post (Web Frontend)
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: _bmad-output/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created (via create-story)
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - SM typically creates next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+# - Source epics: _bmad-output/planning-artifacts/epics-web.md
+
+generated: 2026-03-12
+project: ai-post (Web Frontend)
+project_key: NOKEY
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+
+development_status:
+  # === Epic 1: 应用骨架与 Dashboard ===
+  epic-1: backlog
+  1-1-fastapi-app-entry-and-infrastructure: backlog
+  1-2-vue-frontend-project-and-app-layout: backlog
+  1-3-dashboard-homepage: backlog
+  epic-1-retrospective: optional
+
+  # === Epic 2: 管道控制台 ===
+  epic-2: backlog
+  2-1-pipeline-service-and-api: backlog
+  2-2-pipeline-console-page: backlog
+  epic-2-retrospective: optional
+
+  # === Epic 3: 候选话题浏览 ===
+  epic-3: backlog
+  3-1-topic-service-and-api: backlog
+  3-2-candidate-topics-list-page: backlog
+  epic-3-retrospective: optional
+
+  # === Epic 4: 选题、素材生成、预览与编辑 ===
+  epic-4: backlog
+  4-1-material-service-and-api: backlog
+  4-2-topic-selection-and-material-generation: backlog
+  4-3-material-detail-preview-and-generation: backlog
+  4-4-material-inline-edit-and-save: backlog
+  epic-4-retrospective: optional
+
+  # === Epic 5: 历史数据回溯与调试 ===
+  epic-5: backlog
+  5-1-topic-trace-service-and-api: backlog
+  5-2-history-page-and-trace-detail: backlog
+  epic-5-retrospective: optional
+
+  # === Epic 6: 消息源监控与成本报告 ===
+  epic-6: backlog
+  6-1-source-service-and-api: backlog
+  6-2-source-monitoring-page: backlog
+  6-3-cost-service-and-api: backlog
+  6-4-cost-report-page: backlog
+  epic-6-retrospective: optional
+
+  # === Epic 7: 系统配置 ===
+  epic-7: backlog
+  7-1-settings-service-and-api: backlog
+  7-2-settings-page: backlog
+  epic-7-retrospective: optional
