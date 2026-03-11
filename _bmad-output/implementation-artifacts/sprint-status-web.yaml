@@ -49,13 +49,13 @@ development_status:
   epic-1-retrospective: optional
 
   # === Epic 2: 管道控制台 ===
-  epic-2: in-progress
+  epic-2: done
   2-1-pipeline-service-and-api: done
-  2-2-pipeline-console-page: backlog
+  2-2-pipeline-console-page: done
   epic-2-retrospective: optional
 
   # === Epic 3: 候选话题浏览 ===
-  epic-3: backlog
+  epic-3: in-progress
   3-1-topic-service-and-api: backlog
   3-2-candidate-topics-list-page: backlog
   epic-3-retrospective: optional
