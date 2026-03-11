@@ -1,4 +1,4 @@
-.PHONY: setup lint test db-migrate db-reset sync-sources seo-titles density-check cost-report dev-api
+.PHONY: setup lint test db-migrate db-reset sync-sources seo-titles density-check cost-report dev-api dev-web
 
 setup:
 	uv sync
@@ -64,3 +64,6 @@ cost-report:
 
 dev-api:
 	uv run uvicorn src.api.main:app --reload --port 8000
+
+dev-web:
+	cd web && npm run dev
