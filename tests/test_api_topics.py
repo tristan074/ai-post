@@ -9,6 +9,10 @@ from src.schemas.topic import (
     TopicListItem,
     TopicListResponse,
     TopicRawContent,
+    TopicTrace,
+    TraceEvent,
+    TraceRawContentItem,
+    TraceStage,
 )
 
 client = TestClient(app)
@@ -166,5 +170,72 @@ def test_get_topic_detail_snake_case() -> None:
 def test_get_topic_detail_404() -> None:
     with patch("src.api.routers.topics.get_topic_detail", return_value=None):
         response = client.get("/api/v1/topics/99999")
+    assert response.status_code == 404
+    assert "not found" in response.json()["detail"]
+
+
+# --- Topic trace endpoint tests ---
+
+NOW = datetime(2026, 3, 12, 10, 0, 0, tzinfo=UTC)
+
+MOCK_TRACE = TopicTrace(
+    topic_id=1,
+    consensus_score=8.5,
+    classification="hot",
+    status="classified",
+    created_at=NOW,
+    raw_contents=[
+        TraceRawContentItem(
+            id=1,
+            source_name="TechCrunch",
+            source_type="discovery",
+            title="AI Breakthrough",
+            url="https://tc.com/1",
+            fetched_at=NOW,
+            status="clustered",
+            events=[
+                TraceEvent(
+                    id=1,
+                    entity_type="raw_content",
+                    entity_id=1,
+                    from_status=None,
+                    to_status="fetched",
+                    timestamp=NOW,
+                    metadata={},
+                ),
+            ],
+        ),
+    ],
+    stages=[
+        TraceStage(stage="fetch", timestamp=NOW, summary={"source_count": 1}, events=[]),
+        TraceStage(stage="score", timestamp=NOW, summary={"consensus_score": 8.5}, events=[]),
+    ],
+    materials=[],
+)
+
+
+def test_get_topic_trace_returns_200() -> None:
+    with patch("src.api.routers.topics.get_topic_trace", return_value=MOCK_TRACE):
+        response = client.get("/api/v1/topics/1/trace")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["topic_id"] == 1
+    assert data["classification"] == "hot"
+
+
+def test_get_topic_trace_has_stages_and_raw_contents() -> None:
+    with patch("src.api.routers.topics.get_topic_trace", return_value=MOCK_TRACE):
+        response = client.get("/api/v1/topics/1/trace")
+    data = response.json()
+    assert "stages" in data
+    assert "raw_contents" in data
+    assert len(data["stages"]) == 2
+    assert len(data["raw_contents"]) == 1
+    assert data["raw_contents"][0]["source_name"] == "TechCrunch"
+
+
+def test_get_topic_trace_404() -> None:
+    with patch("src.api.routers.topics.get_topic_trace", return_value=None):
+        response = client.get("/api/v1/topics/99999/trace")
     assert response.status_code == 404
     assert "not found" in response.json()["detail"]

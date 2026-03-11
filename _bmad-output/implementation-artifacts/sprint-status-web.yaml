@@ -61,15 +61,15 @@ development_status:
   epic-3-retrospective: optional
 
   # === Epic 4: 选题、素材生成、预览与编辑 ===
-  epic-4: in-progress
+  epic-4: done
   4-1-material-service-and-api: done
   4-2-topic-selection-and-material-generation: done
   4-3-material-detail-preview-and-generation: done
-  4-4-material-inline-edit-and-save: backlog
+  4-4-material-inline-edit-and-save: done
   epic-4-retrospective: optional
 
   # === Epic 5: 历史数据回溯与调试 ===
-  epic-5: backlog
+  epic-5: in-progress
   5-1-topic-trace-service-and-api: backlog
   5-2-history-page-and-trace-detail: backlog
   epic-5-retrospective: optional

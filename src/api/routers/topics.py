@@ -3,8 +3,8 @@ from datetime import datetime
 from fastapi import APIRouter, HTTPException, Query
 
 from src.api.deps import DbSession
-from src.schemas.topic import TopicDetail, TopicListResponse
-from src.services.topic_service import get_topic_detail, list_topics
+from src.schemas.topic import TopicDetail, TopicListResponse, TopicTrace
+from src.services.topic_service import get_topic_detail, get_topic_trace, list_topics
 
 router = APIRouter(prefix="/api/v1/topics", tags=["topics"])
 
@@ -45,6 +45,15 @@ def get_topics(
         date_from=date_from,
         date_to=date_to,
     )
+
+
+@router.get("/{topic_id}/trace", response_model=TopicTrace)
+def get_topic_trace_endpoint(db: DbSession, topic_id: int) -> TopicTrace:
+    """Get full processing trace for a topic."""
+    trace = get_topic_trace(db, topic_id)
+    if not trace:
+        raise HTTPException(status_code=404, detail=f"Topic {topic_id} not found")
+    return trace
 
 
 @router.get("/{topic_id}", response_model=TopicDetail)
