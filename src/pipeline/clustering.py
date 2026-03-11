@@ -76,8 +76,16 @@ def _build_cluster_messages(
     ]
 
 
+def _extract_json(raw_text: str) -> str:
+    """Strip markdown code fences if present."""
+    import re
+
+    m = re.search(r"```(?:json)?\s*\n?(.*?)\n?\s*```", raw_text, re.DOTALL)
+    return m.group(1).strip() if m else raw_text.strip()
+
+
 def _parse_cluster_output(raw_text: str, batch_ids: set[int]) -> list[dict]:
-    payload = json.loads(raw_text)
+    payload = json.loads(_extract_json(raw_text))
     clusters = payload.get("clusters", [])
     if not isinstance(clusters, list):
         raise ValueError("clusters must be a list")

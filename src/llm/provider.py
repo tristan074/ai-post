@@ -106,25 +106,31 @@ class LLMService:
     def _record_usage(self, response: LLMResponse, call_type: str, content_ref: str | None) -> None:
         from src.db.models.llm_usage import LLMUsage
 
-        session = self.session_factory()
-        try:
-            record = LLMUsage(
-                call_type=call_type,
-                provider=response.provider,
-                model=response.model,
-                prompt_tokens=response.usage.prompt_tokens,
-                completion_tokens=response.usage.completion_tokens,
-                cost=response.cost,
-                duration_ms=response.duration_ms,
-                content_ref=content_ref,
-            )
-            session.add(record)
-            session.commit()
-        except Exception as exc:
-            session.rollback()
-            raise UsageRecordingError("Failed to persist LLM usage record") from exc
-        finally:
-            session.close()
+        max_retries = 3
+        for attempt in range(max_retries):
+            session = self.session_factory()
+            try:
+                record = LLMUsage(
+                    call_type=call_type,
+                    provider=response.provider,
+                    model=response.model,
+                    prompt_tokens=response.usage.prompt_tokens,
+                    completion_tokens=response.usage.completion_tokens,
+                    cost=response.cost,
+                    duration_ms=response.duration_ms,
+                    content_ref=content_ref,
+                )
+                session.add(record)
+                session.commit()
+                return
+            except Exception as exc:
+                session.rollback()
+                if attempt < max_retries - 1:
+                    time.sleep(0.5 * (attempt + 1))
+                    continue
+                logger.warning("Failed to persist LLM usage after {} retries: {}", max_retries, exc)
+            finally:
+                session.close()
 
 
 _PROVIDER_FACTORIES: dict[str, type] = {}

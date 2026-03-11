@@ -18,7 +18,7 @@ from src.db.models.source import Source
 from src.schemas.source import FeedsConfigFile, FetchType
 from src.sources.sync import DEFAULT_YAML_PATH
 
-HTTP_TIMEOUT = httpx.Timeout(connect=10.0, read=30.0, write=10.0, pool=10.0)
+HTTP_TIMEOUT = httpx.Timeout(connect=30.0, read=30.0, write=10.0, pool=10.0)
 USER_AGENT = "ai-post/0.1 (+https://github.com/ai-post)"
 
 
@@ -56,9 +56,26 @@ def _get_rss_sources(
     return list(session.execute(stmt).scalars().all())
 
 
+def _get_http_proxy() -> str | None:
+    """Return HTTP proxy if available, preferring it over SOCKS to avoid SSL issues."""
+    import os
+
+    return os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+
+
 def _fetch_feed_xml(url: str) -> str:
     """使用 httpx 同步拉取 feed XML 内容。"""
-    with httpx.Client(timeout=HTTP_TIMEOUT, headers={"User-Agent": USER_AGENT}) as client:
+    proxy = _get_http_proxy()
+    kwargs: dict = {
+        "timeout": HTTP_TIMEOUT,
+        "headers": {"User-Agent": USER_AGENT},
+        "follow_redirects": True,
+    }
+    # Only override proxy when HTTP proxy is available;
+    # otherwise let httpx auto-detect from environment.
+    if proxy:
+        kwargs["proxy"] = proxy
+    with httpx.Client(**kwargs) as client:
         resp = client.get(url)
         resp.raise_for_status()
         return resp.text

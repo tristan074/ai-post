@@ -18,9 +18,9 @@ from src.schemas.source import FeedsConfigFile, FetchType
 from src.sources.rss_fetcher import FetchResult
 from src.sources.sync import DEFAULT_YAML_PATH
 
-HTTP_TIMEOUT = httpx.Timeout(connect=10.0, read=30.0, write=10.0, pool=10.0)
+HTTP_TIMEOUT = httpx.Timeout(connect=30.0, read=60.0, write=10.0, pool=10.0)
 USER_AGENT = "ai-post/0.1 (+https://github.com/ai-post)"
-HN_ALGOLIA_SEARCH_URL = "http://hn.algolia.com/api/v1/search"
+HN_ALGOLIA_SEARCH_URL = "https://hn.algolia.com/api/v1/search"
 HN_ITEM_URL_TEMPLATE = "https://news.ycombinator.com/item?id={object_id}"
 
 DEFAULT_SEARCH_QUERIES = ["AI", "LLM", "GPT", "machine learning", "artificial intelligence"]
@@ -228,7 +228,16 @@ def fetch_hn_sources(
             try:
                 logger.info("抓取 HN: {} ({})", source.name, source.url)
 
-                with httpx.Client(timeout=HTTP_TIMEOUT, headers={"User-Agent": USER_AGENT}) as client:
+                import os
+                proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+                client_kwargs: dict = {
+                    "timeout": HTTP_TIMEOUT,
+                    "headers": {"User-Agent": USER_AGENT},
+                    "follow_redirects": True,
+                }
+                if proxy:
+                    client_kwargs["proxy"] = proxy
+                with httpx.Client(**client_kwargs) as client:
                     hit_query_pairs = _fetch_all_queries(
                         client,
                         DEFAULT_SEARCH_QUERIES,

@@ -22,10 +22,10 @@ sources:
     fetch_type: "rss"
     refresh_interval: 1800
     priority: 8
-    enabled: true
+    enabled: false
 
   - name: "Ben's Bites"
-    url: "https://bensbites.beehiiv.com/feed"
+    url: "https://www.bensbites.com/feed"
     source_type: "discovery"
     fetch_type: "rss"
     refresh_interval: 1800
@@ -75,7 +75,7 @@ sources:
 
   # === Trigger 类型 (refresh_interval: 1800s = 30min) ===
   - name: "OpenAI Blog"
-    url: "https://openai.com/blog/rss.xml"
+    url: "https://openai.com/news/rss.xml"
     source_type: "trigger"
     fetch_type: "rss"
     refresh_interval: 1800
@@ -88,7 +88,7 @@ sources:
     fetch_type: "rss"
     refresh_interval: 1800
     priority: 10
-    enabled: true
+    enabled: false
 
   - name: "DeepMind Blog"
     url: "https://deepmind.google/blog/rss.xml"
