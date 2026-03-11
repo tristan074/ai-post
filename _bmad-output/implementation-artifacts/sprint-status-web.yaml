@@ -50,7 +50,7 @@ development_status:
 
   # === Epic 2: 管道控制台 ===
   epic-2: in-progress
-  2-1-pipeline-service-and-api: backlog
+  2-1-pipeline-service-and-api: done
   2-2-pipeline-console-page: backlog
   epic-2-retrospective: optional
 
