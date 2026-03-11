@@ -69,13 +69,13 @@ development_status:
   epic-4-retrospective: optional
 
   # === Epic 5: 历史数据回溯与调试 ===
-  epic-5: in-progress
+  epic-5: done
   5-1-topic-trace-service-and-api: done
-  5-2-history-page-and-trace-detail: backlog
+  5-2-history-page-and-trace-detail: done
   epic-5-retrospective: optional
 
   # === Epic 6: 消息源监控与成本报告 ===
-  epic-6: backlog
+  epic-6: in-progress
   6-1-source-service-and-api: backlog
   6-2-source-monitoring-page: backlog
   6-3-cost-service-and-api: backlog
