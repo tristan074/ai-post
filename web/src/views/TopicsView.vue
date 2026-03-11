@@ -84,6 +84,25 @@
       </a-space>
     </a-card>
 
+    <!-- Batch action bar -->
+    <div
+      v-if="topicsStore.selectedRowKeys.length > 0"
+      style="margin-bottom: 16px; padding: 8px 16px; background: #f0f5ff; border-radius: 4px; display: flex; align-items: center; gap: 16px"
+    >
+      <span>已选择 {{ topicsStore.selectedRowKeys.length }} 个话题</span>
+      <a-button
+        type="primary"
+        size="small"
+        :loading="topicsStore.generating"
+        @click="handleBatchGenerate"
+      >
+        生成素材
+      </a-button>
+      <a-button size="small" @click="topicsStore.clearSelection()">
+        取消选择
+      </a-button>
+    </div>
+
     <!-- Main table -->
     <a-table
       :columns="columns"
@@ -134,6 +153,19 @@
             {{ formatTime(record.created_at) }}
           </a-typography-text>
         </template>
+
+        <!-- Action column -->
+        <template v-else-if="column.key === 'action'">
+          <a-button
+            type="link"
+            size="small"
+            :disabled="!canGenerate(record.status)"
+            :loading="rowGenerating[record.id] || false"
+            @click="handleSingleGenerate(record.id)"
+          >
+            生成素材
+          </a-button>
+        </template>
       </template>
 
       <!-- Expanded row -->
@@ -149,6 +181,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
+import { message } from 'ant-design-vue'
 import { useTopicsStore } from '@/stores/topics'
 import TopicExpandRow from '@/components/TopicExpandRow.vue'
 import type { Dayjs } from 'dayjs'
@@ -158,15 +191,15 @@ const topicsStore = useTopicsStore()
 // Expanded row keys tracking
 const expandedRowKeys = ref<number[]>([])
 
-// Selected row keys for batch operations (prepare for Story 4.2)
-const selectedRowKeys = ref<number[]>([])
-
 const rowSelection = computed(() => ({
-  selectedRowKeys: selectedRowKeys.value,
+  selectedRowKeys: topicsStore.selectedRowKeys,
   onChange: (keys: number[]) => {
-    selectedRowKeys.value = keys
+    topicsStore.setSelectedRowKeys(keys)
   },
 }))
+
+// Track per-row generating state
+const rowGenerating = ref<Record<number, boolean>>({})
 
 // Table columns definition
 const columns = [
@@ -176,6 +209,7 @@ const columns = [
   { title: '来源数', dataIndex: 'source_count', width: 80 },
   { title: '状态', dataIndex: 'status', width: 100 },
   { title: '创建时间', dataIndex: 'created_at', width: 160 },
+  { title: '操作', key: 'action', width: 120, fixed: 'right' as const },
 ]
 
 // Pagination config
@@ -261,6 +295,36 @@ function handleExpand(expanded: boolean, record: any) {
     topicsStore.loadTopicDetail(record.id)
   } else {
     expandedRowKeys.value = expandedRowKeys.value.filter(k => k !== record.id)
+  }
+}
+
+// Check if a topic can trigger material generation
+function canGenerate(status: string): boolean {
+  return status !== 'processing' && status !== 'completed'
+}
+
+async function handleBatchGenerate() {
+  const topicIds = [...topicsStore.selectedRowKeys]
+  if (topicIds.length === 0) return
+
+  const success = await topicsStore.triggerGenerateMaterials(topicIds)
+  if (success) {
+    message.success(`已触发 ${topicIds.length} 个话题的素材生成`)
+    topicsStore.clearSelection()
+    topicsStore.loadTopics()
+  }
+}
+
+async function handleSingleGenerate(topicId: number) {
+  rowGenerating.value[topicId] = true
+  try {
+    const success = await topicsStore.triggerGenerateMaterials([topicId])
+    if (success) {
+      message.success('已触发素材生成')
+      topicsStore.loadTopics()
+    }
+  } finally {
+    rowGenerating.value[topicId] = false
   }
 }
 

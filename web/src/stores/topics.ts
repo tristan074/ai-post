@@ -2,6 +2,7 @@ import { ref, reactive } from 'vue'
 import { defineStore } from 'pinia'
 import type { TopicListItem, TopicDetail, TopicFilters } from '@/types/topic'
 import { fetchTopics, fetchTopicDetail } from '@/api/topics'
+import { generateMaterials } from '@/api/materials'
 
 export const useTopicsStore = defineStore('topics', () => {
   const topics = ref<TopicListItem[]>([])
@@ -24,6 +25,10 @@ export const useTopicsStore = defineStore('topics', () => {
   // Cache for expanded row details: topic_id -> TopicDetail
   const detailCache = ref<Record<number, TopicDetail>>({})
   const detailLoading = ref<Record<number, boolean>>({})
+
+  // Batch operation state
+  const selectedRowKeys = ref<number[]>([])
+  const generating = ref(false)
 
   async function loadTopics() {
     loading.value = true
@@ -68,6 +73,31 @@ export const useTopicsStore = defineStore('topics', () => {
     loadTopics()
   }
 
+  function setSelectedRowKeys(keys: number[]) {
+    selectedRowKeys.value = keys
+  }
+
+  function clearSelection() {
+    selectedRowKeys.value = []
+  }
+
+  async function triggerGenerateMaterials(topicIds: number[]): Promise<boolean> {
+    generating.value = true
+    try {
+      const result = await generateMaterials(topicIds)
+      if (result.status === 'already_running') {
+        // Not an error, but inform the user
+        return false
+      }
+      return true
+    } catch (e: unknown) {
+      // Error already handled by API interceptor (message.error)
+      return false
+    } finally {
+      generating.value = false
+    }
+  }
+
   return {
     topics,
     total,
@@ -76,9 +106,14 @@ export const useTopicsStore = defineStore('topics', () => {
     filters,
     detailCache,
     detailLoading,
+    selectedRowKeys,
+    generating,
     loadTopics,
     loadTopicDetail,
     updateFilters,
     changePage,
+    setSelectedRowKeys,
+    clearSelection,
+    triggerGenerateMaterials,
   }
 })
