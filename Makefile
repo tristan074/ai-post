@@ -13,6 +13,7 @@ test:
 	uv run pytest tests/ -v
 
 db-migrate:
+	@mkdir -p data
 	uv run alembic upgrade head
 
 db-reset:
