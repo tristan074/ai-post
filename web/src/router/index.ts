@@ -14,6 +14,12 @@ const router = createRouter({
       props: true,
     },
     { path: '/history', name: 'history', component: () => import('@/views/HistoryView.vue') },
+    {
+      path: '/history/trace/:id',
+      name: 'trace-detail',
+      component: () => import('@/views/TraceDetailView.vue'),
+      props: true,
+    },
     { path: '/sources', name: 'sources', component: () => import('@/views/SourcesView.vue') },
     { path: '/costs', name: 'costs', component: () => import('@/views/CostsView.vue') },
     { path: '/settings', name: 'settings', component: () => import('@/views/SettingsView.vue') },

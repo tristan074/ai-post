@@ -1,5 +1,5 @@
 import apiClient from './client'
-import type { TopicListResponse, TopicDetail, TopicFilters } from '@/types/topic'
+import type { TopicListResponse, TopicDetail, TopicFilters, TopicTrace, RawContentTrace } from '@/types/topic'
 
 export async function fetchTopics(filters: Partial<TopicFilters>): Promise<TopicListResponse> {
   const params: Record<string, string | number> = {}
@@ -18,5 +18,15 @@ export async function fetchTopics(filters: Partial<TopicFilters>): Promise<Topic
 
 export async function fetchTopicDetail(topicId: number): Promise<TopicDetail> {
   const response = await apiClient.get<TopicDetail>(`/topics/${topicId}`)
+  return response.data
+}
+
+export async function fetchTopicTrace(topicId: number): Promise<TopicTrace> {
+  const response = await apiClient.get<TopicTrace>(`/topics/${topicId}/trace`)
+  return response.data
+}
+
+export async function fetchRawContentTrace(rawContentId: number): Promise<RawContentTrace> {
+  const response = await apiClient.get<RawContentTrace>(`/raw-contents/${rawContentId}/trace`)
   return response.data
 }

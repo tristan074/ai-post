@@ -47,3 +47,64 @@ export interface TopicFilters {
   page: number
   page_size: number
 }
+
+export interface TraceEvent {
+  id: number
+  entity_type: string
+  entity_id: number
+  from_status: string | null
+  to_status: string
+  timestamp: string
+  metadata: Record<string, unknown>
+}
+
+export interface TraceRawContentItem {
+  id: number
+  source_name: string
+  source_type: string
+  title: string
+  url: string
+  fetched_at: string
+  status: string
+  events: TraceEvent[]
+}
+
+export interface TraceStage {
+  stage: string // "fetch" | "dedup" | "cluster" | "score" | "classify" | "material"
+  timestamp: string | null
+  summary: Record<string, unknown>
+  events: TraceEvent[]
+}
+
+export interface TraceMaterialItem {
+  id: number
+  platform: string
+  status: string
+  created_at: string
+  events: TraceEvent[]
+}
+
+export interface TopicTrace {
+  topic_id: number
+  consensus_score: number
+  classification: string
+  status: string
+  created_at: string
+  raw_contents: TraceRawContentItem[]
+  stages: TraceStage[]
+  materials: TraceMaterialItem[]
+}
+
+export interface RawContentTrace {
+  id: number
+  title: string
+  url: string
+  status: string
+  source_name: string
+  source_type: string
+  fetched_at: string
+  events: TraceEvent[]
+  topic_id: number | null
+  topic_title: string | null
+  dedup_canonical_id: number | null
+}

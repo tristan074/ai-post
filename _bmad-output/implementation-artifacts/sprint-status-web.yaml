@@ -70,7 +70,7 @@ development_status:
 
   # === Epic 5: 历史数据回溯与调试 ===
   epic-5: in-progress
-  5-1-topic-trace-service-and-api: backlog
+  5-1-topic-trace-service-and-api: done
   5-2-history-page-and-trace-detail: backlog
   epic-5-retrospective: optional
 
