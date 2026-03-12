@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from src.api.routers.costs import router as costs_router
 from src.api.routers.dashboard import router as dashboard_router
 from src.api.routers.materials import router as materials_router
 from src.api.routers.pipeline import router as pipeline_router
@@ -25,6 +26,7 @@ def health_check() -> dict[str, str]:
     return {"status": "ok"}
 
 
+app.include_router(costs_router)
 app.include_router(dashboard_router)
 app.include_router(materials_router)
 app.include_router(pipeline_router)

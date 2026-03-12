@@ -77,7 +77,7 @@ development_status:
   # === Epic 6: 消息源监控与成本报告 ===
   epic-6: in-progress
   6-1-source-service-and-api: done
-  6-2-source-monitoring-page: backlog
+  6-2-source-monitoring-page: done
   6-3-cost-service-and-api: backlog
   6-4-cost-report-page: backlog
   epic-6-retrospective: optional
