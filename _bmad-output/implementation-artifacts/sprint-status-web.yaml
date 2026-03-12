@@ -84,6 +84,6 @@ development_status:
 
   # === Epic 7: 系统配置 ===
   epic-7: in-progress
-  7-1-settings-service-and-api: backlog
+  7-1-settings-service-and-api: done
   7-2-settings-page: backlog
   epic-7-retrospective: optional
