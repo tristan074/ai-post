@@ -75,15 +75,15 @@ development_status:
   epic-5-retrospective: optional
 
   # === Epic 6: 消息源监控与成本报告 ===
-  epic-6: in-progress
+  epic-6: done
   6-1-source-service-and-api: done
   6-2-source-monitoring-page: done
   6-3-cost-service-and-api: done
-  6-4-cost-report-page: backlog
+  6-4-cost-report-page: done
   epic-6-retrospective: optional
 
   # === Epic 7: 系统配置 ===
-  epic-7: backlog
+  epic-7: in-progress
   7-1-settings-service-and-api: backlog
   7-2-settings-page: backlog
   epic-7-retrospective: optional

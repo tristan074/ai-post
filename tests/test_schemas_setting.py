@@ -1,6 +1,6 @@
 from datetime import UTC, datetime
 
-from src.schemas.setting import SettingItem, SettingUpdate
+from src.schemas.setting import SettingItem, SettingsResponse, SettingUpdate
 
 
 def test_setting_item_serialization() -> None:
@@ -57,3 +57,27 @@ def test_setting_update_from_dict() -> None:
     update = SettingUpdate.model_validate(data)
     assert update.key == "scoring.threshold"
     assert update.value == "0.8"
+
+
+def test_settings_response_serialization() -> None:
+    now = datetime.now(tz=UTC)
+    items = [
+        SettingItem(
+            key="llm.default_model",
+            value='"MiniMax-M2.5"',
+            category="llm",
+            updated_at=now,
+            description="Default model",
+        ),
+    ]
+    resp = SettingsResponse(data=items)
+    data = resp.model_dump()
+    assert len(data["data"]) == 1
+    assert data["data"][0]["key"] == "llm.default_model"
+    assert data["data"][0]["category"] == "llm"
+
+
+def test_settings_response_empty() -> None:
+    resp = SettingsResponse(data=[])
+    data = resp.model_dump()
+    assert data["data"] == []

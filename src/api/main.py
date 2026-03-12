@@ -6,6 +6,7 @@ from src.api.routers.dashboard import router as dashboard_router
 from src.api.routers.materials import router as materials_router
 from src.api.routers.pipeline import router as pipeline_router
 from src.api.routers.raw_contents import router as raw_contents_router
+from src.api.routers.settings import router as settings_router
 from src.api.routers.sources import router as sources_router
 from src.api.routers.topics import router as topics_router
 
@@ -31,5 +32,6 @@ app.include_router(dashboard_router)
 app.include_router(materials_router)
 app.include_router(pipeline_router)
 app.include_router(raw_contents_router)
+app.include_router(settings_router)
 app.include_router(sources_router)
 app.include_router(topics_router)

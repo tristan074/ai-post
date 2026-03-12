@@ -18,3 +18,9 @@ class SettingUpdate(BaseModel):
 
     key: str
     value: str  # JSON encoded string
+
+
+class SettingsResponse(BaseModel):
+    """Settings list API response."""
+
+    data: list[SettingItem]
