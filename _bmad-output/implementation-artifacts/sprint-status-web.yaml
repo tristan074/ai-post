@@ -83,7 +83,7 @@ development_status:
   epic-6-retrospective: optional
 
   # === Epic 7: 系统配置 ===
-  epic-7: in-progress
+  epic-7: done
   7-1-settings-service-and-api: done
-  7-2-settings-page: backlog
+  7-2-settings-page: done
   epic-7-retrospective: optional
